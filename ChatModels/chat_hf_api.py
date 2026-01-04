@@ -1,0 +1,17 @@
+from langchain_huggingface import ChatHuggingFace
+from langchain_huggingface.llms import HuggingFaceEndpoint
+from dotenv import load_dotenv
+
+load_dotenv()
+
+llm = HuggingFaceEndpoint(
+    repo_id="HuggingFaceH4/zephyr-7b-beta",
+    task="chat-completion",
+    temperature=0.3,
+    max_new_tokens=128,
+)
+
+chat = ChatHuggingFace(llm=llm)
+
+result = chat.invoke("What is the capital of India?")
+print(result.content)
